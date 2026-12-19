@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Jamal Shah | Portfolio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: var(--light-bg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        .navbar-custom .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+        .navbar-custom .nav-link:hover::after {
+            width: 100%;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(102,126,234,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(245,87,108,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-greeting {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .hero-name {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-name span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-role {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .hero-desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+        .btn-custom-primary {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-custom-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102,126,234,0.5);
+            color: white;
+        }
+        .btn-custom-outline {
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 12px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-custom-outline:hover {
+            background: white;
+            color: var(--dark-bg);
+            border-color: white;
+        }
+        .hero-image-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-image {
+            width: 380px;
+            height: 380px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            object-fit: cover;
+            border: 5px solid rgba(255,255,255,0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: morph 8s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+        }
+        .hero-social {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            gap: 20px;
+        }
+        .hero-social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-decoration: none;
+        }
+        .hero-social a:hover {
+            background: var(--gradient-1);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+
+        /* Section Styles */
+        .section-padding {
+            padding: 100px 0;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .section-subtitle {
+            color: var(--text-light);
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+        }
+        .section-title span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--white);
+        }
+        .about-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        .about-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .about-content p {
+            color: var(--text-light);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+        .about-info {
+            margin-top: 30px;
+        }
+        .about-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .about-info-item i {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        .about-info-item div strong {
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+        .about-info-item div span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Education Section */
+        .education-section {
+            background: var(--light-bg);
+        }
+        .edu-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .edu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        .edu-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+        .edu-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .edu-card .edu-degree {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .edu-card .edu-year {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: var(--white);
+        }
+        .skill-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+            height: 100%;
+        }
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            background: var(--white);
+        }
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+        }
+        .skill-card:nth-child(6n+2) .skill-icon, .project-card:nth-child(6n+2) .project-icon { background: var(--gradient-2); }
+        .skill-card:nth-child(6n+3) .skill-icon, .project-card:nth-child(6n+3) .project-icon { background: var(--gradient-3); }
+        .skill-card:nth-child(6n+4) .skill-icon, .project-card:nth-child(6n+4) .project-icon { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .skill-card:nth-child(6n+5) .skill-icon, .project-card:nth-child(6n+5) .project-icon { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .skill-card:nth-child(6n) .skill-icon, .project-card:nth-child(6n) .project-icon { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .skill-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        .skill-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Languages Section */
+        .projects-section {
+            background: var(--light-bg);
+        }
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px 30px;
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.04);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .project-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.7rem;
+            margin-bottom: 22px;
+        }
+        .project-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        .project-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            margin-bottom: 12px;
+        }
+        .project-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+        .contact-social {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 45px;
+        }
+        .contact-social a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            background: var(--dark-bg);
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .contact-social a:hover {
+            background: var(--gradient-1);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+        .languages-section {
+            background: var(--dark-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        .languages-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102,126,234,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .languages-section .section-title,
+        .languages-section .section-subtitle {
+            color: var(--white);
+        }
+        .languages-section .section-subtitle {
+            opacity: 0.7;
+        }
+        .lang-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .lang-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+        .lang-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        .lang-card h4 {
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .lang-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+        }
+        .contact-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+        .contact-card i {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        .contact-card:nth-child(2) i { background: var(--gradient-2); }
+        .contact-card:nth-child(3) i { background: var(--gradient-3); }
+        .contact-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .contact-card a, .contact-card span {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .contact-card a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            padding: 30px 0;
+            text-align: center;
+        }
+        .footer p {
+            color: rgba(255,255,255,0.5);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        .footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-name { font-size: 3rem; }
+            .hero-image { width: 300px; height: 300px; }
+            .btn-custom-outline { margin-left: 0; margin-top: 15px; }
+        }
+        @media (max-width: 767px) {
+            .hero-name { font-size: 2.5rem; }
+            .hero-section { text-align: center; padding: 120px 0 80px; }
+            .hero-desc { margin: 0 auto 30px; }
+            .hero-image-wrapper { margin-top: 50px; }
+            .hero-image { width: 250px; height: 250px; }
+            .section-title { font-size: 2.2rem; }
+            .btn-custom-outline { margin-left: 0; margin-top: 15px; display: block; width: fit-content; margin: 15px auto 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // ====== SOCIAL LINKS ======
+        const LINKEDIN_URL = "https://www.linkedin.com/in/syed-jamal-shah-618b66405/";
+        const INSTAGRAM_URL = "https://www.instagram.com/talab_khan640?knvt=bDdndmZ0MXg2bWpm";
+        const GITHUB_URL = "https://github.com/syedjamalshah641";
+        // ==============================
+
+
+        // Navbar Component
+        const Navbar = () => {
+            const [scrolled, setScrolled] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const handleNavClick = (e, id) => {
+                e.preventDefault();
+                const element = document.getElementById(id);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+                // Close mobile menu
+                const navbarCollapse = document.getElementById('navbarNav');
+                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                    navbarCollapse.classList.remove('show');
+                }
+            };
+
+            return (
+                <nav className={`navbar navbar-expand-lg navbar-custom fixed-top ${scrolled ? 'py-2' : 'py-3'}`}>
+                    <div className="container">
+                        <a className="navbar-brand" href="#home" onClick={(e) => handleNavClick(e, 'home')}>Syed <span style={{color:'#667eea'}}>Jamal Shah</span></a>
+                        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                            <span className="navbar-toggler-icon"></span>
+                        </button>
+                        <div className="collapse navbar-collapse" id="navbarNav">
+                            <ul className="navbar-nav ms-auto">
+                                <li className="nav-item"><a className="nav-link" href="#home" onClick={(e) => handleNavClick(e, 'home')}>Home</a></li>
+                                <li className="nav-item"><a className="nav-link" href="#about" onClick={(e) => handleNavClick(e, 'about')}>About</a></li>
+                                <li className="nav-item"><a className="nav-link" href="#education" onClick={(e) => handleNavClick(e, 'education')}>Education</a></li>
+                                <li className="nav-item"><a className="nav-link" href="#skills" onClick={(e) => handleNavClick(e, 'skills')}>Skills</a></li>
+                                <li className="nav-item"><a className="nav-link" href="#projects" onClick={(e) => handleNavClick(e, 'projects')}>Projects</a></li>
+                                <li className="nav-item"><a className="nav-link" href="#languages" onClick={(e) => handleNavClick(e, 'languages')}>Languages</a></li>
+                                <li className="nav-item"><a className="nav-link" href="#contact" onClick={(e) => handleNavClick(e, 'contact')}>Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        // Hero Section
+        const Hero = () => {
+            return (
+                <section id="home" className="hero-section">
+                    <div className="container">
+                        <div className="row align-items-center">
+                            <div className="col-lg-7 hero-content">
+                                <span className="hero-greeting">Hello, I am</span>
+                                <h1 className="hero-name">Syed <span>Jamal Shah</span></h1>
+                                <h3 className="hero-role">Computer Engineering Student</h3>
+                                <p className="hero-desc">
+                                    Computer Engineering student at COMSATS University with hands-on experience in MATLAB, Python and C/C++. 
+                                    I built a MATLAB speech-analysis GUI and a blood bank app, and I'm keen to apply my technical skills in a first internship or work role.
+                                </p>
+                                <div>
+                                    <a href="#contact" className="btn-custom-primary" onClick={(e) => { e.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'}); }}>Hire Me</a>
+                                    <a href="#about" className="btn-custom-outline" onClick={(e) => { e.preventDefault(); document.getElementById('about').scrollIntoView({behavior:'smooth'}); }}>About Me</a>
+                                </div>
+                            </div>
+                            <div className="col-lg-5 text-center hero-image-wrapper">
+                                <img src="11(1).png" alt="Syed Jamal Shah" className="hero-image" />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="hero-social">
+                        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i className="bi bi-github"></i></a>
+                        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="bi bi-linkedin"></i></a>
+                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="bi bi-instagram"></i></a>
+                    </div>
+                </section>
+            );
+        };
+
+        // About Section
+        const About = () => {
+            return (
+                <section id="about" className="about-section section-padding">
+                    <div className="container">
+                        <h2 className="section-title">About <span>Me</span></h2>
+                        <p className="section-subtitle">Get to know more about me</p>
+                        <div className="row align-items-center">
+                            <div className="col-lg-5 text-center mb-4 mb-lg-0">
+                                <img src="11(1).png" alt="About" className="about-image" />
+                            </div>
+                            <div className="col-lg-7 about-content">
+                                <h3>I am a Computer Engineering Student</h3>
+                                <p>
+                                    I am Syed Jamal Shah, currently studying BS Computer Engineering at COMSATS University (2024-2028). 
+                                    I completed my Pre-Engineering at Govt Degree College Mingora (2022-2024). 
+                                    I am responsible, well-organized and keen to apply my technical skills.
+                                </p>
+                                <p>
+                                    I work with Python, C/C++, MATLAB, Assembly and Arduino, and my studies cover digital logic design, 
+                                    digital signal analysis and database systems. I also use AutoCAD and have skills in graphics designing. 
+                                    I am looking for my first internship or work role.
+                                </p>
+                                <div className="about-info row">
+                                    <div className="col-md-6">
+                                        <div className="about-info-item">
+                                            <i className="bi bi-person"></i>
+                                            <div>
+                                                <strong>Full Name</strong><br/>
+                                                <span>Syed Jamal Shah</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="col-md-6">
+                                        <div className="about-info-item">
+                                            <i className="bi bi-envelope"></i>
+                                            <div>
+                                                <strong>Email</strong><br/>
+                                                <span>syedjamalshah640@gmail.com</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="col-md-6">
+                                        <div className="about-info-item">
+                                            <i className="bi bi-telephone"></i>
+                                            <div>
+                                                <strong>Phone</strong><br/>
+                                                <span>0313-4540640</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="col-md-6">
+                                        <div className="about-info-item">
+                                            <i className="bi bi-geo-alt"></i>
+                                            <div>
+                                                <strong>Location</strong><br/>
+                                                <span>Khwaza Khela, Swat, KPK</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Education Section
+        const Education = () => {
+            const education = [
+                {
+                    icon: "bi-mortarboard",
+                    school: "COMSATS University",
+                    degree: "BS Computer Engineering",
+                    year: "2024 - 2028",
+                    status: "In Progress"
+                },
+                {
+                    icon: "bi-building",
+                    school: "Govt Degree College Mingora",
+                    degree: "Pre-Engineering",
+                    year: "2022 - 2024",
+                    status: "Completed"
+                }
+            ];
+
+            return (
+                <section id="education" className="education-section section-padding">
+                    <div className="container">
+                        <h2 className="section-title">My <span>Education</span></h2>
+                        <p className="section-subtitle">My academic journey and qualifications</p>
+                        <div className="row g-4">
+                            {education.map((edu, index) => (
+                                <div className="col-md-6" key={index}>
+                                    <div className="edu-card">
+                                        <div className="edu-icon">
+                                            <i className={`bi ${edu.icon}`}></i>
+                                        </div>
+                                        <h4>{edu.school}</h4>
+                                        <div className="edu-degree">{edu.degree}</div>
+                                        <div className="edu-year">
+                                            <i className="bi bi-calendar3"></i>
+                                            {edu.year} — <span style={{color:'#667eea', fontWeight:600}}>{edu.status}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Skills Section
+        const Skills = () => {
+            const skills = [
+                { icon: "bi-filetype-py", title: "Python", desc: "Used for my personal voice assistant project." },
+                { icon: "bi-code-slash", title: "C / C++", desc: "Procedural and object-oriented programming." },
+                { icon: "bi-graph-up", title: "MATLAB", desc: "Used for the speech signal analysis GUI." },
+                { icon: "bi-motherboard", title: "Assembly Language", desc: "Low-level programming and how instructions run on a processor." },
+                { icon: "bi-usb-symbol", title: "Arduino Programming", desc: "Microcontroller programming for electronics and robotics projects." },
+                { icon: "bi-cpu", title: "Digital Logic Design", desc: "Digital circuits, logic gates and system design principles." },
+                { icon: "bi-soundwave", title: "Digital Signal Analysis", desc: "Spectral analysis and signal processing of audio and speech." },
+                { icon: "bi-database", title: "Database Systems", desc: "Designing and querying databases, as in the blood bank app." },
+                { icon: "bi-box", title: "AutoCAD", desc: "Computer-aided design and technical drawing for engineering work." },
+                { icon: "bi-palette", title: "Graphics Designing", desc: "Visual design for posters, graphics and digital content." }
+            ];
+
+            return (
+                <section id="skills" className="skills-section section-padding">
+                    <div className="container">
+                        <h2 className="section-title">My <span>Skills</span></h2>
+                        <p className="section-subtitle">Technologies and tools I work with</p>
+                        <div className="row g-4">
+                            {skills.map((skill, index) => (
+                                <div className="col-md-6 col-lg-4" key={index}>
+                                    <div className="skill-card">
+                                        <div className="skill-icon">
+                                            <i className={`bi ${skill.icon}`}></i>
+                                        </div>
+                                        <h4>{skill.title}</h4>
+                                        <p>{skill.desc}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Projects Section
+        const Projects = () => {
+            const projects = [
+                { icon: "bi-soundwave", title: "Speech Signal Analysis GUI", tag: "MATLAB · Signal Analysis", desc: "MATLAB GUI for speech recording, spectral analysis and basic voice characterization." },
+                { icon: "bi-droplet-half", title: "COMSIAN Blood Bank App", tag: "App · Database Systems", desc: "Connects blood donors with people in need, with a database of donor and request records." },
+                { icon: "bi-moisture", title: "Water Level Indicator", tag: "Electronics", desc: "Monitors the water level in a tank and displays it clearly to the user." },
+                { icon: "bi-mic", title: "Personal Voice Assistant", tag: "Python", desc: "Listens to spoken commands and responds with the requested action or information." },
+                { icon: "bi-robot", title: "Self-Balancing Robot", tag: "Robotics", desc: "A two-wheeled robot that keeps itself upright by adjusting its motors to stay balanced." },
+                { icon: "bi-stopwatch", title: "RISC-V Instruction Execution Time Calculator", tag: "RISC-V · Assembly", desc: "Calculates how long RISC-V instructions take to execute." }
+            ];
+
+            return (
+                <section id="projects" className="projects-section section-padding">
+                    <div className="container">
+                        <h2 className="section-title">My <span>Projects</span></h2>
+                        <p className="section-subtitle">Things I have built and worked on</p>
+                        <div className="row g-4">
+                            {projects.map((p, index) => (
+                                <div className="col-md-6 col-lg-4" key={index}>
+                                    <div className="project-card">
+                                        <div className="project-icon"><i className={`bi ${p.icon}`}></i></div>
+                                        <h4>{p.title}</h4>
+                                        <span className="project-tag">{p.tag}</span>
+                                        <p>{p.desc}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Languages Section
+        const Languages = () => {
+            const languages = [
+                { icon: "bi-translate", name: "Urdu", level: "Native" },
+                { icon: "bi-globe", name: "English", level: "Fluent" },
+                { icon: "bi-chat-dots", name: "Pashto", level: "Native" }
+            ];
+
+            return (
+                <section id="languages" className="languages-section section-padding">
+                    <div className="container">
+                        <h2 className="section-title">My <span>Languages</span></h2>
+                        <p className="section-subtitle">Languages I can communicate in</p>
+                        <div className="row g-4 justify-content-center">
+                            {languages.map((lang, index) => (
+                                <div className="col-md-4" key={index}>
+                                    <div className="lang-card">
+                                        <i className={`bi ${lang.icon}`}></i>
+                                        <h4>{lang.name}</h4>
+                                        <p>{lang.level}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Contact Section
+        const Contact = () => {
+            const contacts = [
+                {
+                    icon: "bi-telephone",
+                    title: "Phone",
+                    value: "0313-4540640",
+                    href: "tel:03134540640"
+                },
+                {
+                    icon: "bi-envelope",
+                    title: "Email",
+                    value: "syedjamalshah640@gmail.com",
+                    href: "mailto:syedjamalshah640@gmail.com"
+                },
+                {
+                    icon: "bi-geo-alt",
+                    title: "Address",
+                    value: "Khwaza Khela, Swat, Khyber Pakhtunkhwa",
+                    href: null
+                }
+            ];
+
+            return (
+                <section id="contact" className="contact-section section-padding">
+                    <div className="container">
+                        <h2 className="section-title">Get In <span>Touch</span></h2>
+                        <p className="section-subtitle">Let's work together on your next project</p>
+                        <div className="row g-4">
+                            {contacts.map((contact, index) => (
+                                <div className="col-md-4" key={index}>
+                                    <div className="contact-card">
+                                        <i className={`bi ${contact.icon}`}></i>
+                                        <h4>{contact.title}</h4>
+                                        {contact.href ? (
+                                            <a href={contact.href}>{contact.value}</a>
+                                        ) : (
+                                            <span>{contact.value}</span>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="contact-social">
+                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><i className="bi bi-linkedin"></i> LinkedIn</a>
+                            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><i className="bi bi-instagram"></i> Instagram</a>
+                            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer"><i className="bi bi-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Footer
+        const Footer = () => {
+            return (
+                <footer className="footer">
+                    <div className="container">
+                        <p>
+                            &copy; {new Date().getFullYear()} <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">Syed Jamal Shah</a>. All Rights Reserved. 
+                            Built with React & Bootstrap.
+                        </p>
+                    </div>
+                </footer>
+            );
+        };
+
+        // Main App
+        const App = () => {
+            return (
+                <div>
+                    <Navbar />
+                    <Hero />
+                    <About />
+                    <Education />
+                    <Skills />
+                    <Projects />
+                    <Languages />
+                    <Contact />
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
